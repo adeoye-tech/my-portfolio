@@ -162,7 +162,7 @@ export default function ProjectsSection() {
                 <div className="flex flex-1 flex-col p-6 sm:p-8">
                   {isFeatured && (
                     <span className="mb-5 w-fit rounded-full border border-primary/30 bg-primary/10 px-4 py-2 text-xs font-bold tracking-widest text-primary-light">
-                      ★ FEATURED PROJECT
+                       FEATURED PROJECT
                     </span>
                   )}
 
@@ -216,7 +216,7 @@ export default function ProjectsSection() {
                         rel="noopener noreferrer"
                         className="rounded-full border border-border px-4 py-2.5 text-sm font-semibold text-foreground transition hover:border-primary hover:text-primary"
                       >
-                        GitHub ↗
+                        GitHub 
                       </a>
                     )}
                   </div>

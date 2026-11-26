@@ -95,7 +95,7 @@ export default function Navbar() {
               onClick={closeMenu}
               className="mt-3 rounded-full bg-primary px-6 py-3 text-center text-sm font-semibold text-background transition hover:bg-primary-light"
             >
-              Let's Talk ↗
+              Let's Talk 
             </a>
           </div>
         </div>
