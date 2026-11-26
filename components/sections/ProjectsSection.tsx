@@ -97,6 +97,7 @@ export default function ProjectsSection() {
   return (
     <section id="projects" className="bg-surface/40 px-6 py-24">
       <div className="mx-auto max-w-7xl">
+        {/* Section Heading */}
         <div className="mb-14">
           <p className="mb-3 text-sm font-semibold uppercase tracking-[0.25em] text-primary">
             My work
@@ -113,74 +114,116 @@ export default function ProjectsSection() {
           </p>
         </div>
 
+        {/* Projects Grid */}
         <div className="grid gap-7 md:grid-cols-2 lg:grid-cols-3">
-          {projects.map((project, index) => (
-            <article
-              key={project.name}
-              className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-surface transition duration-300 hover:-translate-y-1 hover:border-primary/60"
-            >
-              {/* Project Preview */}
-              <div className="relative h-44 overflow-hidden bg-[#1B1B25]">
-                <Image
-                  src={project.image}
-                  alt={`${project.name} website preview`}
-                  fill
-                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  className="object-cover object-top transition duration-500 group-hover:scale-105"
-                />
-              </div>
+          {projects.map((project, index) => {
+            const isFeatured = index === 0;
 
-              {/* Project Details */}
-              <div className="flex flex-1 flex-col p-6">
-                <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-primary">
-                  {project.category}
-                </p>
-
-                <h3 className="mb-3 text-xl font-bold">
-                  {project.name}
-                </h3>
-
-                <p className="mb-5 flex-1 text-sm leading-7 text-muted">
-                  {project.description}
-                </p>
-
-                {/* Technologies */}
-                <div className="mb-6 flex flex-wrap gap-2">
-                  {project.technologies.map((technology) => (
-                    <span
-                      key={technology}
-                      className="rounded-full border border-primary/20 bg-primary/10 px-3 py-1.5 text-xs font-medium text-primary-light"
-                    >
-                      {technology}
-                    </span>
-                  ))}
-                </div>
-
-                {/* Project Links */}
-                <div className="flex flex-wrap gap-3">
-                  <a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="rounded-full bg-primary px-4 py-2.5 text-sm font-semibold text-background transition hover:bg-primary-light"
-                  >
-                    Live Demo ↗
-                  </a>
-
-                  {project.githubUrl && (
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="rounded-full border border-border px-4 py-2.5 text-sm font-semibold text-foreground transition hover:border-primary hover:text-primary"
-                    >
-                      GitHub ↗
-                    </a>
+            return (
+              <article
+                key={project.name}
+                className={`group flex flex-col overflow-hidden rounded-2xl border border-border bg-surface transition duration-300 hover:-translate-y-1 hover:border-primary/60 ${
+                  isFeatured
+                    ? "lg:col-span-2 lg:grid lg:grid-cols-2"
+                    : ""
+                }`}
+              >
+                {/* Project Preview */}
+                <div
+                  className={`relative overflow-hidden bg-[#1B1B25] ${
+                    isFeatured
+                      ? "h-64 p-3 sm:h-80 lg:h-full lg:min-h-[420px]"
+                      : "h-44"
+                  }`}
+                >
+                  {isFeatured ? (
+                    <div className="relative h-full w-full overflow-hidden rounded-xl">
+                      <Image
+                        src={project.image}
+                        alt={`${project.name} website preview`}
+                        fill
+                        priority
+                        sizes="(max-width: 1024px) 100vw, 66vw"
+                        className="object-contain"
+                      />
+                    </div>
+                  ) : (
+                    <Image
+                      src={project.image}
+                      alt={`${project.name} website preview`}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                      className="object-cover object-top transition duration-500 group-hover:scale-105"
+                    />
                   )}
                 </div>
-              </div>
-            </article>
-          ))}
+
+                {/* Project Details */}
+                <div className="flex flex-1 flex-col p-6 sm:p-8">
+                  {isFeatured && (
+                    <span className="mb-5 w-fit rounded-full border border-primary/30 bg-primary/10 px-4 py-2 text-xs font-bold tracking-widest text-primary-light">
+                      ★ FEATURED PROJECT
+                    </span>
+                  )}
+
+                  <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-primary">
+                    {project.category}
+                  </p>
+
+                  <h3
+                    className={`mb-3 font-bold ${
+                      isFeatured
+                        ? "text-2xl sm:text-3xl"
+                        : "text-xl"
+                    }`}
+                  >
+                    {project.name}
+                  </h3>
+
+                  <p className="mb-5 flex-1 text-sm leading-7 text-muted">
+                    {isFeatured
+                      ? "A career and recruitment platform connecting job seekers with opportunities and helping employers manage their recruitment process. I worked across the frontend, backend, authentication, database integration and deployment."
+                      : project.description}
+                  </p>
+
+                  {/* Technologies */}
+                  <div className="mb-6 flex flex-wrap gap-2">
+                    {project.technologies.map((technology) => (
+                      <span
+                        key={technology}
+                        className="rounded-full border border-primary/20 bg-primary/10 px-3 py-1.5 text-xs font-medium text-primary-light"
+                      >
+                        {technology}
+                      </span>
+                    ))}
+                  </div>
+
+                  {/* Project Links */}
+                  <div className="flex flex-wrap gap-3">
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="rounded-full bg-primary px-4 py-2.5 text-sm font-semibold text-background transition hover:bg-primary-light"
+                    >
+                      Live Demo
+                    </a>
+
+                    {project.githubUrl && (
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="rounded-full border border-border px-4 py-2.5 text-sm font-semibold text-foreground transition hover:border-primary hover:text-primary"
+                      >
+                        GitHub ↗
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

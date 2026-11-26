@@ -39,3 +39,10 @@ body {
   background: var(--primary);
   color: #101014;
 }
+
+
+
+/* Prevent the fixed navbar from covering section headings */
+section[id] {
+  scroll-margin-top: 100px;
+}

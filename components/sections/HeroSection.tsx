@@ -52,7 +52,7 @@ export default function HeroSection() {
               download
               className="rounded-full border border-primary px-6 py-3 font-semibold text-primary transition hover:bg-primary hover:text-background"
             >
-              Download CV ↓
+              Download CV
             </a>
           </div>
 
