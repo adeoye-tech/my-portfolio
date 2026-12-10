@@ -15,58 +15,65 @@ const skillGroups = [
     description: "Managing code and working with development tools.",
     skills: ["Git", "GitHub", "VS Code"],
   },
+  {
+    title: "Backend & Database",
+    description: "Working with server-side logic and data management.",
+    skills: ["Prisma", "PostgreSQL", "Firebase"],
+  },
 ];
+
+const icons = ["</>", "✦", "⌘", "◈"];
 
 export default function SkillsSection() {
   return (
-    <section id="skills" className="px-6 py-24">
-      <div className="mx-auto max-w-7xl">
-        <div className="mb-14">
-          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.25em] text-primary">
-            My capabilities
-          </p>
+    <section
+      id="skills"
+      className="bg-[#1d252d] px-6 py-20 text-white sm:py-24"
+    >
+      <div className="mx-auto max-w-6xl">
 
-          <h2 className="text-3xl font-bold sm:text-4xl">
-            Technologies I <span className="text-primary">work with.</span>
-          </h2>
+        {/* Section Heading */}
+        <h2 className="mb-12 text-center font-serif text-3xl font-bold sm:text-4xl">
+          My <span className="text-[#f5a016]">Skills</span>
+        </h2>
 
-          <p className="mt-5 max-w-2xl leading-8 text-muted">
-            These are the tools and technologies I use to build,
-            style and manage modern web applications.
-          </p>
-        </div>
-
-        <div className="grid gap-6 md:grid-cols-3">
+        {/* Skills Grid */}
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {skillGroups.map((group, index) => (
-            <div
+            <article
               key={group.title}
-              className="rounded-2xl border border-border bg-surface p-7 transition duration-300 hover:-translate-y-1 hover:border-primary/60"
+              className="rounded-lg bg-[#242424] px-5 py-8 text-center shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-xl"
             >
-              <span className="mb-6 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 font-bold text-primary">
-                0{index + 1}
-              </span>
+              {/* Icon */}
+              <div className="mb-5 text-3xl font-bold text-[#f5a016]">
+                {icons[index]}
+              </div>
 
-              <h3 className="mb-3 text-xl font-semibold">
+              {/* Title */}
+              <h3 className="mb-3 font-serif text-lg font-bold text-white">
                 {group.title}
               </h3>
 
-              <p className="mb-7 text-sm leading-7 text-muted">
+              {/* Description */}
+              <p className="text-sm leading-6 text-gray-300">
                 {group.description}
               </p>
 
-              <div className="flex flex-wrap gap-2">
+              {/* Skills */}
+              <div className="mt-5 flex flex-wrap justify-center gap-2">
                 {group.skills.map((skill) => (
                   <span
                     key={skill}
-                    className="rounded-full border border-border px-3 py-2 text-xs font-medium text-foreground"
+                    className="rounded-md border border-white/10 px-2.5 py-1.5 text-xs text-gray-300"
                   >
                     {skill}
                   </span>
                 ))}
               </div>
-            </div>
+            </article>
           ))}
         </div>
+
       </div>
     </section>
   );

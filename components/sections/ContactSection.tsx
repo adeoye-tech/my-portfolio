@@ -1,74 +1,165 @@
 
+"use client";
+
+import { useState } from "react";
+
 export default function ContactSection() {
+  const [isSending, setIsSending] = useState(false);
+  const [status, setStatus] = useState("");
+
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+
+    const form = e.currentTarget;
+
+    setIsSending(true);
+    setStatus("");
+
+    const formData = new FormData(form);
+
+    formData.append(
+      "access_key",
+      process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY || ""
+    );
+
+    formData.append("subject", "New Portfolio Contact Message");
+
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: formData,
+      });
+
+      const result = await response.json();
+
+      if (response.ok && result.success) {
+        setStatus("Your message has been sent successfully!");
+        form.reset();
+      } else {
+        setStatus(
+          result.message || "Message could not be sent. Please try again."
+        );
+      }
+    } catch (error) {
+      console.error("Contact form error:", error);
+      setStatus(
+        "Message delivery could not be confirmed. Please check your email before retrying."
+      );
+    } finally {
+      setIsSending(false);
+    }
+  }
+
   return (
     <section
       id="contact"
-      className="px-6 py-28 sm:px-10 lg:px-20"
+      className="bg-[#1d252d] px-6 py-20 text-white sm:py-24"
     >
-      <div className="mx-auto max-w-5xl">
-        <div className="relative overflow-hidden rounded-3xl border border-border bg-surface px-6 py-16 text-center sm:px-12 sm:py-20">
-          {/* Decorative background glow */}
-          <div className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-primary/10 blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-24 -left-20 h-64 w-64 rounded-full bg-primary/10 blur-3xl" />
+      <div className="mx-auto max-w-2xl">
+        <h2 className="mb-4 text-center font-serif text-3xl font-bold sm:text-4xl">
+          Contact <span className="text-[#f5a016]">Me</span>
+        </h2>
 
-          <div className="relative z-10">
-            <p className="mb-4 text-sm font-semibold uppercase tracking-[0.3em] text-primary">
-              Have a project or opportunity?
-            </p>
+        <p className="mb-10 text-center text-sm leading-7 text-gray-300 sm:text-base">
+          Have a project, opportunity or just want to connect?
+          I'd love to hear from you.
+        </p>
 
-            <h2 className="text-3xl font-bold leading-tight text-foreground sm:text-5xl">
-              Let's create something
-              <br />
-              <span className="text-primary">meaningful together.</span>
-            </h2>
-
-            <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-muted">
-              I'm open to frontend development opportunities,
-              internships, collaborations and exciting projects.
-              Whether you have an opportunity or simply want to
-              connect, feel free to reach out.
-            </p>
-
-            <div className="mt-10 flex flex-wrap justify-center gap-4">
-              <a
-                href="mailto:adeoyetaiwo95@gmail.com"
-                className="rounded-full bg-primary px-8 py-4 font-semibold text-background transition duration-300 hover:bg-primary-light hover:scale-105"
-              >
-                Let's Talk <span className="ml-2"></span>
-              </a>
-
-              <a
-                href="https://www.linkedin.com/in/adeoye-taiwo-77a63430b/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-full border border-border px-8 py-4 font-semibold text-foreground transition duration-300 hover:border-primary hover:text-primary"
-              >
-                LinkedIn 
-              </a>
-
-              <a
-                href="https://github.com/adeoye-tech"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-full border border-border px-8 py-4 font-semibold text-foreground transition duration-300 hover:border-primary hover:text-primary"
-              >
-                GitHub 
-              </a>
-            </div>
-
-            <div className="mt-12 border-t border-border pt-8">
-              <p className="text-sm text-muted">
-                Prefer email?
-              </p>
-
-              <a
-                href="mailto:adeoyetaiwo95@gmail.com"
-                className="mt-2 inline-block text-base font-medium text-primary transition hover:text-primary-light"
-              >
-                adeoyetaiwo95@gmail.com
-              </a>
-            </div>
+        <form onSubmit={handleSubmit} className="space-y-5">
+          <div>
+            <label
+              htmlFor="name"
+              className="mb-2 block text-sm font-medium text-gray-200"
+            >
+              Your Name
+            </label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              placeholder="Enter your name"
+              required
+              className="w-full rounded-md border border-white/10 bg-[#242424] px-4 py-3 text-sm text-white outline-none transition focus:border-[#f5a016]"
+            />
           </div>
+
+          <div>
+            <label
+              htmlFor="email"
+              className="mb-2 block text-sm font-medium text-gray-200"
+            >
+              Your Email
+            </label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="Enter your email"
+              required
+              className="w-full rounded-md border border-white/10 bg-[#242424] px-4 py-3 text-sm text-white outline-none transition focus:border-[#f5a016]"
+            />
+          </div>
+
+          <div>
+            <label
+              htmlFor="message"
+              className="mb-2 block text-sm font-medium text-gray-200"
+            >
+              Your Message
+            </label>
+            <textarea
+              id="message"
+              name="message"
+              rows={5}
+              placeholder="Write your message..."
+              required
+              className="w-full resize-none rounded-md border border-white/10 bg-[#242424] px-4 py-3 text-sm text-white outline-none transition focus:border-[#f5a016]"
+            />
+          </div>
+
+          <button
+            type="submit"
+            disabled={isSending}
+            className="w-full rounded-md bg-[#f5a016] px-6 py-3 font-semibold text-white transition hover:bg-[#dc8b0b] disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            {isSending ? "Sending..." : "Send Message"}
+          </button>
+
+          {status && (
+            <p
+              role="status"
+              className="text-center text-sm text-[#f5a016]"
+            >
+              {status}
+            </p>
+          )}
+        </form>
+
+        <div className="mt-10 flex justify-center gap-7 text-sm">
+          <a
+            href="https://www.linkedin.com/in/adeoye-taiwo-77a63430b/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-gray-300 transition hover:text-[#f5a016]"
+          >
+            LinkedIn
+          </a>
+
+          <a
+            href="https://github.com/adeoye-tech"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-gray-300 transition hover:text-[#f5a016]"
+          >
+            GitHub
+          </a>
+
+          <a
+            href="mailto:adeoyetaiwo95@gmail.com"
+            className="text-gray-300 transition hover:text-[#f5a016]"
+          >
+            Email
+          </a>
         </div>
       </div>
     </section>
